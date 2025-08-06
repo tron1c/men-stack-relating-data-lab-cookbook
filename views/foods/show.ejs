@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title shows the item name -->
+    <title>Pantry Item: <%= item.name %></title>
+</head>
+<body>
+    <!-- Include the navigation bar -->
+    <%- include('../partials/_navbar.ejs') %>
+    <!-- Page heading -->
+    <h1>Pantry Item Details</h1>
+    <!-- Display detailed information about the item -->
+    <p><strong>Name:</strong> <%= item.name %></p>
+    <p><strong>Quantity:</strong> <%= item.quantity %> <%= item.unit %></p>
+    <p><strong>Category:</strong> <%= item.category %></p>
+    <!-- Display timestamps if available -->
+    <p><strong>Added:</strong> <%= item.createdAt ? item.createdAt.toLocaleString() : 'N/A' %></p>
+    <p><strong>Last Updated:</strong> <%= item.updatedAt ? item.updatedAt.toLocaleString() : 'N/A' %></p>
+    
+    <!-- Edit and Delete links/buttons (for your own items) -->
+    <a href="/users/<%= user._id %>/foods/<%= item._id %>/edit">Edit</a>
+    <!-- Delete form/button -->
+    <form action="/users/<%= user._id %>/foods/<%= item._id %>?_method=DELETE" method="POST" style="display:inline;">
+        <button type="submit" onclick="return confirm('Are you sure you want to delete <%= item.name %>?')">Delete</button>
+    </form>
+    <!-- Link back to the pantry index -->
+    <a href="/users/<%= user._id %>/foods">Back to Pantry</a>
+</body>
+</html>

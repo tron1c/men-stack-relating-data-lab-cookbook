@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Community</title>
+</head>
+<body>
+    <!-- Include the navigation bar -->
+    <%- include('../partials/_navbar.ejs') %>
+    <!-- Page heading -->
+    <h1>Explore Our Community</h1>
+    <!-- Check if there are users to display -->
+    <% if (typeof users !== 'undefined' && users.length > 0) { %>
+        <ul>
+        <!-- Loop through the list of users -->
+        <% users.forEach(u => { %>
+            <!-- Conditional rendering to potentially exclude the current user -->
+            <!-- `user` is the logged-in user, `u` is the user from the list -->
+            <% if (!locals.user || u._id.toString() !== user._id.toString()) { %>
+                <!-- Link to view another user's pantry -->
+                <li><a href="/users/<%= u._id %>"><%= u.username %>'s Pantry</a></li>
+            <% } %>
+        <% }); %>
+        </ul>
+    <% } else { %>
+        <!-- Message if no other users exist -->
+        <p>There are no other users yet.</p>
+    <% } %>
+</body>
+</html>

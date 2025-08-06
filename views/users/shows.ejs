@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title shows the target user's name -->
+    <title><%= targetUser.username %>'s Pantry (Community View)</title>
+</head>
+<body>
+    <!-- Include the navigation bar -->
+    <%- include('../partials/_navbar.ejs') %>
+    <!-- Page heading -->
+    <h1><%= targetUser.username %>'s Pantry</h1>
+    <!-- Note that this is a read-only view -->
+    <p><em>This is a read-only view of another user's pantry.</em></p>
+    <!-- Check if the target user has pantry items -->
+    <% if (typeof pantryItems !== 'undefined' && pantryItems.length > 0) { %>
+        <ul>
+        <!-- Loop through the items -->
+        <% pantryItems.forEach(item => { %>
+            <li>
+                <!-- Display item details -->
+                <strong><%= item.name %></strong> -
+                Quantity: <%= item.quantity %> <%= item.unit %> -
+                Category: <%= item.category %>
+                <!-- No Edit or Delete options here -->
+            </li>
+        <% }); %>
+        </ul>
+    <% } else { %>
+        <!-- Message if the pantry is empty -->
+        <p>There are no items in this pantry.</p>
+    <% } %>
+    <!-- Link back to the community list -->
+    <a href="/users">Back to Community</a>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title dynamically shows the user's name -->
+    <title><%= targetUser.username %>'s Pantry</title>
+</head>
+<body>
+    <!-- Include the navigation bar -->
+    <%- include('../partials/_navbar.ejs') %>
+    <!-- Page heading -->
+    <h1><%= targetUser.username %>'s Pantry</h1>
+
+    <!-- Link to add a new item (only shown on your own pantry) -->
+    <a href="/users/<%= targetUser._id %>/foods/new">Add New Item</a>
+
+    <!-- Check if there are pantry items to display -->
+    <% if (pantryItems && pantryItems.length > 0) { %>
+        <ul>
+        <!-- Loop through each item in the pantryItems array -->
+        <% pantryItems.forEach(item => { %>
+            <li>
+                <!-- Display item details -->
+                <strong><%= item.name %></strong> -
+                Quantity: <%= item.quantity %> <%= item.unit %> -
+                Category: <%= item.category %>
+                <!-- Links for Details, Edit, and Delete -->
+                <!-- Details link -->
+                <a href="/users/<%= targetUser._id %>/foods/<%= item._id %>">Details</a>
+                <!-- Edit link -->
+                <a href="/users/<%= targetUser._id %>/foods/<%= item._id %>/edit">Edit</a>
+                <!-- Delete form/button -->
+                <!-- Uses method-override to send a DELETE request -->
+                <form action="/users/<%= targetUser._id %>/foods/<%= item._id %>?_method=DELETE" method="POST" style="display:inline;">
+                    <!-- Confirmation dialog before deleting -->
+                    <button type="submit" onclick="return confirm('Are you sure you want to delete <%= item.name %>?')">Delete</button>
+                </form>
+            </li>
+        <% }); %>
+        </ul>
+    <% } else { %>
+        <!-- Message if the pantry is empty -->
+        <p>There are no items in this pantry.</p>
+    <% } %>
+</body>
+</html>

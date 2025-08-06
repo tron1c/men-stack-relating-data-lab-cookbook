@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Item</title>
+</head>
+<body>
+    <!-- Include the navigation bar -->
+    <%- include('../partials/_navbar.ejs') %>
+    <!-- Page heading -->
+    <h1>Add New Pantry Item</h1>
+    <!-- Form to add a new item -->
+    <!-- Posts data to the /users/:userId/foods route -->
+    <!-- `user._id` comes from the session via `pass-user-to-view.js` middleware -->
+    <form action="/users/<%= user._id %>/foods" method="POST">
+        <!-- Name input -->
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <!-- Quantity input -->
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" name="quantity" step="0.01" required><br><br>
+
+        <!-- Unit input -->
+        <label for="unit">Unit (e.g., kg, lbs, pieces):</label>
+        <input type="text" id="unit" name="unit" required><br><br>
+
+        <!-- Category input -->
+        <label for="category">Category (e.g., grains, spices, dairy):</label>
+        <input type="text" id="category" name="category" required><br><br>
+
+        <!-- Submit button -->
+        <button type="submit">Add Item</button>
+        <!-- Cancel link that goes back to the pantry index -->
+        <a href="/users/<%= user._id %>/foods">Cancel</a>
+    </form>
+</body>
+</html>

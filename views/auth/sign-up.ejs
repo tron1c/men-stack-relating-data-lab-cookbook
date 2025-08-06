@@ -6,19 +6,34 @@
   <title>Sign Up</title>
 </head>
 <body>
+  <!-- Include the navigation bar -->
+  <%- include('../partials/_navbar.ejs') %>
+  <!-- Page heading -->
   <h1>Create a new account!</h1>
+  <!-- Sign-up form -->
+  <!-- Posts data to the /auth/sign-up route -->
   <form action="/auth/sign-up" method="POST">
+    <!-- Email input field -->
+    <label for="email">Email:</label>
+    <input type="email" name="email" id="email" required />
+    <br><br>
+
+    <!-- Username input field -->
     <label for="username">Username:</label>
     <input type="text" name="username" id="username" required />
+    <br><br>
+
+    <!-- Password input field -->
     <label for="password">Password:</label>
     <input type="password" name="password" id="password" required />
+    <br><br>
+
+    <!-- Confirm Password input field -->
     <label for="confirmPassword">Confirm Password:</label>
-    <input 
-      type="password"
-      name="confirmPassword"
-      id="confirmPassword"
-      required 
-    />
+    <input type="password" name="confirmPassword" id="confirmPassword" required />
+    <br><br>
+
+    <!-- Submit button -->
     <button type="submit">Sign up</button>
   </form>
 </body>

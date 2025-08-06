@@ -6,12 +6,24 @@
   <title>Sign In</title>
 </head>
 <body>
+  <!-- Include the navigation bar -->
+  <%- include('../partials/_navbar.ejs') %>
+  <!-- Page heading -->
   <h1>Sign in</h1>
+  <!-- Sign-in form -->
+  <!-- Posts data to the /auth/sign-in route -->
   <form action="/auth/sign-in" method="POST">
-    <label for="username">Username:</label>
-    <input type="text" name="username" id="username" required />
+    <!-- Email input field (matches controller logic) -->
+    <label for="email">Email:</label>
+    <input type="email" name="email" id="email" required />
+    <br><br>
+
+    <!-- Password input field -->
     <label for="password">Password:</label>
     <input type="password" name="password" id="password" required />
+    <br><br>
+
+    <!-- Submit button -->
     <button type="submit">Sign in</button>
   </form>
 </body>

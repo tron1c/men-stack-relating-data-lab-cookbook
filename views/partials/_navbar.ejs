@@ -1,0 +1,19 @@
+<!-- views/partials/_navbar.ejs -->
+<!-- Navigation bar partial for consistent navigation across pages -->
+<nav>
+    <!-- Always show a link to the homepage -->
+    <a href="/">Home</a>
+    <!-- Conditional rendering based on whether a user is logged in -->
+    <!-- `user` is available because of the `pass-user-to-view.js` middleware -->
+    <% if(user) { %>
+      <!-- If logged in, show link to their pantry and sign-out -->
+      <a href="/users/<%=user._id%>/foods">View my Pantry</a>
+      <!-- Link to the community page -->
+      <a href="/users">Explore Our Community</a>
+      <a href="/auth/sign-out">Sign Out</a>
+    <% } else { %>
+      <!-- If not logged in, show links to sign-in and sign-up -->
+      <a href="/auth/sign-in">Sign In</a>
+      <a href="/auth/sign-up">Sign Up</a>
+    <% } %>
+  </nav>
